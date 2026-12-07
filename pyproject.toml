@@ -1,0 +1,32 @@
+[project]
+name = "gpu-python-tutorial"
+version = "0.1.0"
+requires-python = "==3.13.*"
+dependencies = [
+    "ipykernel>=6.30.1",
+    "jupyterlab>=4.4.9",
+    "matplotlib>=3.10.7",
+    "numpy>=2.1",
+    "pandas>=2.3.3",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.16.2",
+    "numba",
+    "nvidia-ml-py",
+]
+
+[project.optional-dependencies]
+cu12 = [   # Maxwell/Pascal/Volta and newer — GTX 970, 1050
+    "numba-cuda[cu12]>=0.20.0",
+    "cuda-bindings>=12.9,<13",
+    "cuda-core[cu12]>=0.4.0",
+    "cupy-cuda12x",
+]
+cu13 = [   # Turing and newer — RTX 2080 Ti
+    "numba-cuda[cu13]>=0.20.0",
+    "cuda-bindings>=13,<14",
+    "cuda-core[cu13]>=0.4.0",
+    "cupy-cuda13x",
+]
+
+[tool.uv]
+conflicts = [[{ extra = "cu12" }, { extra = "cu13" }]]
